@@ -1,0 +1,14 @@
+Welcome to the Official wiki of **[HelpGUI](https://www.spigotmc.org/resources/helpgui.33245/)**!  
+This wiki will help you on how HelpGUI works and how you can change the configuration to your liking.
+
+### Config.yml
+* [Main](Config): The main section of the config, containing the settings!
+  * [Config](Config#Mode): The different Modes of the plugin.
+  * [Config](Config#DisabledPlayers): List of players, that should (not) appear in the GUI.
+  * [Config](Config#DisabledWorlds): List of worlds, where the command shouldn't work.
+* [Messages](Config#Messages): There are a lot of messages that you can change
+
+### Other
+* [FAQ](FAQ): Please read this page before making a issue.
+  * [How can I use Group-Search?](FAQ#How-can-I-enable-group-search)
+  * [Does this plugin work on BungeeCord?](FAQ#Does-this-plugin-work-on-bungeecord)
