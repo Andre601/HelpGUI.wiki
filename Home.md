@@ -10,5 +10,5 @@ This wiki will help you on how HelpGUI works and how you can change the configur
 
 ### Other
 * [FAQ](FAQ): Please read this page before making a issue.
-  * [How can I use Group-Search?](FAQ#How-can-I-enable-group-search)
-  * [Does this plugin work on BungeeCord?](FAQ#Does-this-plugin-work-on-bungeecord)
+  * [How can I use Group-Search?](FAQ#how-can-i-use-group-search)
+  * [Does this plugin work on BungeeCord?](FAQ#does-this-plugin-work-on-bungeecord)
