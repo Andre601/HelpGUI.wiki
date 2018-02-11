@@ -3,9 +3,9 @@ This wiki will help you on how HelpGUI works and how you can change the configur
 
 ### Config.yml
 * [Main](Config): The main section of the config, containing the settings!
-  * [Mode](Config#Mode): The different Modes of the plugin.
-  * [DisabledPlayers](Config#DisabledPlayers): List of players, that should (not) appear in the GUI.
-  * [DisabledWorlds](Config#DisabledWorlds): List of worlds, where the command shouldn't work.
+  * [Mode](Config#mode): The different Modes of the plugin.
+  * [DisabledPlayers](Config#disabledplayers): List of players, that should (not) appear in the GUI.
+  * [DisabledWorlds](Config#disabledworlds): List of worlds, where the command shouldn't work.
 * [Messages](Config#Messages): There are a lot of messages that you can change
 
 ### Other
