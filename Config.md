@@ -1,26 +1,10 @@
-The config.yml is the main part of HelpGUI.  
-Nearly everything that HelpGUI can do, can be changed here in this config.
+The config.yml has a lot of comments that should help explaining everything you Need to know.  
+This page explains the different options in more Detail.
 
-## Config.yml
+# Main
+The Section `Main` contains all options of HelpGUI.  
+If you want to change a certain behaviour of HelpGUI, like eg. change the GUI to only display staff-members, then this is the section, where you most likely can change it!
 ```yaml
-#   _   _          _             _____            _   #
-#  | | | |        | |           / ____)          (_)  #
-#  | |_| |   ___  | |   ____   | /  __   _    _   _   #
-#  |_____|  / o \ | |  |  _ \  |_| (__| | |  | | | |  #
-#   _   _  |  __/ | |_ | |_) |  ______  | \__/ | | |  #
-#  |_| |_|  \___) |__/ |  __/   \____/   \____/  |_|  #
-#                      | |                            #
-#                      |_|  By Andre_601              #
-#                                                     #
-# Spigot-Link:                                        #
-#   https://www.spigotmc.org/resources/helpgui.33245/ #
-#                                                     #
-# GitHub:                                             #
-#   https://github.com/Andre601/HelpGUI               #
-#                                                     #
-# Wiki:                                               #
-#   https://github.com/Andre601/HelpGUI/wiki          #
-
 Main:
   #
   # Mode: Mode of the plugin
@@ -47,12 +31,49 @@ Main:
   - Example_World
   - Example_World_the_end
   - Example_World_nether
+```
+
+## Mode
+| Type:  | Default Option: |
+| ------ | --------------- |
+| String | blacklist       |
+
+The option `Mode` defines, how HelpGUI should display all players in the GUI.  
+There are currently three modes available:
+* **`blacklist`** Players, that are listed in `DisabledPlayers`, won't be visible in the GUI.
+* **`whitelist`** ONLY players, that are listed in `DisabledPlayers`, will be visible in the GUI.
+* **`staff`** ONLY players, that have the permission `helpgui.staff` will be visible in the GUI.
+
+HelpGUI will use blacklist, if a invalid mode is choosen.
+
+----
+## DisabledPlayers
+| Type:      | Default Option:                     |
+| ---------- | ----------------------------------- |
+| Stringlist | - player1<br>- player2<br>- player3 |
+
+This list is for players, that should or should not be visible in the GUI.  
+The output of this list depends on the Mode, that was choosen.
+
+----
+## DisabledWorlds
+| Type:      | Default Option:                                                      |
+| ---------- | -------------------------------------------------------------------- |
+| Stringlist | - Example_World<br>- Example_World_the_end<br>- Example_World_nether |
+
+This list contains all worlds, in which players shouldn't be able to use `/help`.  
+This is good for Servers with a Arcade/Game-world.
+
+# Messages
+HelpGUI has a lot of messages, that can be changed.  
+Those messages can be found in the section `Messages`.
+```yaml
 Messages:
   HelpInv:
     #
     # Title:     The title of the inventory
     # NextPage:  Text for the "next page" item
-    # PevPage:   Text for the "previous page" item
+    # PrevPage:   Text for the "previous page" item
     #
     Title: '&8[&aHelp&2GUI&8] '
     NextPage: '&bNext page >'
@@ -137,41 +158,39 @@ Messages:
       &m----------{&a Help&2GUI
       &b%CommandHelp%
       &7Shows all /hgui commands
-
+       
       &b%CommandReload%
       &7Reloads the files.
 ```
 
-The config is well equiped with comments, that explain every important detail of what each thing does.  
-This page will explain every thing of the config.
+## HelpInv
+`HelpInv` has all messages related to the main GUI of the plugin.
 
-## Mode
+### Title
+| Type:  | Default Option:      |
+| ------ | -------------------- |
+| String | '&8[&aHelp&2GUI&8] ' |
+This is the text, that is used as the title of the GUI.  
+It is also used as the prefix for chat-messages.
+
+----
+### NextPage
 | Type:  | Default Option: |
 | ------ | --------------- |
-| String | blacklist       |
-
-The option `Mode` defines, how HelpGUI should display all players in the GUI.  
-There are currently three modes available:
-* **`blacklist`** Players, that are listed in `DisabledPlayers`, won't be visible in the GUI.
-* **`whitelist`** ONLY players, that are listed in `DisabledPlayers`, will be visible in the GUI.
-* **`staff`** ONLY players, that have the permission `helpgui.staff` will be visible in the GUI.
-
-HelpGUI will use blacklist, if a invalid mode is choosen.
+| String | '&bNext page >' |
+Displayname of the NextPage-item.
 
 ----
-## DisabledPlayers
-| Type:      | Default Option:                     |
-| ---------- | ----------------------------------- |
-| Stringlist | - player1<br>- player2<br>- player3 |
-
-This list is for players, that should or should not be visible in the GUI.  
-The output of this list depends on the Mode, that was choosen.
+### PrevPage
+| Type:  | Default Option:     |
+| ------ | ------------------- |
+| String | '&b< Previous page' |
+Displayname for the PrevPage-item
 
 ----
-## DisabledWorlds
-| Type:  | Default Option:                                                          |
-| ------ | ------------------------------------------------------------------------ |
-| Stringlist | - Example_World<br>- Example_World_the_end<br>- Example_World_nether |
-
-This list contains all worlds, in which players shouldn't be able to use `/help`.  
-This is good for Servers with a Arcade/Game-world.
+### CommandDescription
+| Type:  | Default Option:     |
+| ------ | ------------------- |
+| String | \|-<br>&m----------{<br>&a Help&2GUI<br>&b%CommandHelp%<br>&7Shows all /hgui commands<br><br>&b%CommandReload%<br>&7Reloads the files. |
+Look of the command-usage, when typing `/hgui help`  
+You can use a empty space (or a colorcode) to make a empty line.
