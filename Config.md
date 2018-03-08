@@ -166,10 +166,12 @@ Messages:
 ## HelpInv
 `HelpInv` has all messages related to the main GUI of the plugin.
 
+----
 ### Title
 | Type:  | Default Option:      |
 | ------ | -------------------- |
 | String | '&8[&aHelp&2GUI&8] ' |
+
 This is the text, that is used as the title of the GUI.  
 It is also used as the prefix for chat-messages.
 
@@ -178,6 +180,7 @@ It is also used as the prefix for chat-messages.
 | Type:  | Default Option: |
 | ------ | --------------- |
 | String | '&bNext page >' |
+
 Displayname of the NextPage-item.
 
 ----
@@ -185,6 +188,7 @@ Displayname of the NextPage-item.
 | Type:  | Default Option:     |
 | ------ | ------------------- |
 | String | '&b< Previous page' |
+
 Displayname for the PrevPage-item
 
 ----
@@ -192,5 +196,6 @@ Displayname for the PrevPage-item
 | Type:  | Default Option:     |
 | ------ | ------------------- |
 | String | \|-<br>&m----------{<br>&a Help&2GUI<br>&b%CommandHelp%<br>&7Shows all /hgui commands<br><br>&b%CommandReload%<br>&7Reloads the files. |
+
 Look of the command-usage, when typing `/hgui help`  
 You can use a empty space (or a colorcode) to make a empty line.
