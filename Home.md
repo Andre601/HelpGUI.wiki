@@ -2,7 +2,7 @@ Welcome to the Official wiki of **[HelpGUI](https://www.spigotmc.org/resources/h
 This wiki will help you on how HelpGUI works and how you can change the configuration to your liking.
 
 ### Config.yml
-* [Main](Config): The main section of the config, containing the settings!
+* [[Main|Config]]: The main section of the config, containing the settings!
   * [Mode](Config#mode): The different Modes of the plugin.
   * [DisabledPlayers](Config#disabledplayers): List of players, that should (not) appear in the GUI.
   * [DisabledWorlds](Config#disabledworlds): List of worlds, where the command shouldn't work.
