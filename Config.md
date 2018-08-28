@@ -6,64 +6,96 @@ The Section `Main` contains all options of HelpGUI.
 If you want to change a certain behaviour of HelpGUI, like eg. change the GUI to only display staff-members, then this is the section, where you most likely can change it!
 ```yaml
 Main:
-  #
-  # Mode: Mode of the plugin
-  #
-  # Modes:
-  #   blacklist  ->  NOT showing players in the GUI, that are set in "DisabledPlayers"
-  #   whitelist  ->  ONLY show players in the GUI, that are set in "DisabledPlayers"
-  #   staff      ->  Only show players in the GUI, that have the permission "helpgui.staff"
-  #
-  # HelpGUI will use blacklist as default mode, if a invalid mode was set.
-  #
-  Mode: 'blacklist'
-  #
-  # Depending on the Mode above are only players visible that are (not) in this list.
-  #
   DisabledPlayers:
-  - player1
-  - player2
-  - player3
-  #
-  # Set worlds here, in which /help shouldn't work.
-  #
+    #
+    # How "Players" will act like
+    #
+    # Modes:
+    #   blacklist  ->  NOT showing players in the GUI, that are set in "DisabledPlayers"
+    #   whitelist  ->  ONLY show players in the GUI, that are set in "DisabledPlayers"
+    #   staff      ->  Only show players in the GUI, that have the permission "helpgui.staff"
+    #
+    # HelpGUI will use blacklist as default mode, if a invalid mode was set.
+    #
+    Mode: 'blacklist'
+    #
+    # Set players here, that should or should not be shown in the GUI
+    # This depends on what you've set in "Mode"
+    #
+    Players:
+    - player1
+    - player2
+    - player3
   DisabledWorlds:
-  - Example_World
-  - Example_World_the_end
-  - Example_World_nether
+    #
+    # How "Worlds" will act like
+    #
+    # Modes:
+    #   blacklist  ->  DISABLE the command /help for all worlds set in "Worlds"
+    #   whitelist  ->  ENABLE the command /help ONLY in the worlds set in "Worlds"
+    #
+    # HelpGUI will use blacklist as default mode, if a invalid mode was set.
+    #
+    Mode: 'blacklist'
+    #
+    # Set worlds here, in which /help should or should not work.
+    # This depends on what you've set in "Mode"
+    #
+    Worlds:
+    - Example_World
+    - Example_World_the_end
+    - Example_World_nether
 ```
 
-## Mode
+## DisabledPlayers
+Contains the settings for how HelpGUI should list players in the GUI.
+
+### Mode
 | Type:  | Default Option: |
 | ------ | --------------- |
 | String | blacklist       |
 
 The option `Mode` defines, how HelpGUI should display all players in the GUI.  
 There are currently three modes available:
-* **`blacklist`** Players, that are listed in `DisabledPlayers`, won't be visible in the GUI.
-* **`whitelist`** ONLY players, that are listed in `DisabledPlayers`, will be visible in the GUI.
+* **`blacklist`** Players, that are listed in `Players`, won't be visible in the GUI.
+* **`whitelist`** ONLY players, that are listed in `Players`, will be visible in the GUI.
 * **`staff`** ONLY players, that have the permission `helpgui.staff` will be visible in the GUI.
 
-HelpGUI will use blacklist, if a invalid mode is choosen.
+HelpGUI will use blacklist, if an invalid mode is chosen.
 
-----
-## DisabledPlayers
+
+### Players
 | Type:      | Default Option:                     |
 | ---------- | ----------------------------------- |
 | Stringlist | - player1<br>- player2<br>- player3 |
 
 This list is for players, that should or should not be visible in the GUI.  
-The output of this list depends on the Mode, that was choosen.
+How these list works depends on the Mode, that was chosen.
 
 ----
 ## DisabledWorlds
+Settings for how HelpGUI should handle the listed worlds.
+
+### Mode
+| Type:  | Default Option:  |
+| ------ | ---------------- |
+| String | blacklist        |
+
+Option to set on how HelpGUI should handle the listed worlds.
+* `blacklist` Players shouldn't be able to use `/help` in the listed worlds.
+* `whitelist` Players are only able, to use `/help` in the listed worlds.
+
+HelpGUI will use `blacklist` if an invalid mode was set.
+
+
+### Worlds
 | Type:      | Default Option:                                                      |
 | ---------- | -------------------------------------------------------------------- |
 | Stringlist | - Example_World<br>- Example_World_the_end<br>- Example_World_nether |
 
-This list contains all worlds, in which players shouldn't be able to use `/help`.  
-This is good for Servers with a Arcade/Game-world.
+This list contains all worlds, in which players should or should not be able to use `/help`.
 
+----
 # Messages
 HelpGUI has a lot of messages, that can be changed.  
 Those messages can be found in the section `Messages`.
