@@ -202,4 +202,93 @@ Displayname for the PrevPage-item
 ## Startup
 `Startup` contains messages that appear on startup of the plugin.
 
-**Coming soon**
+### VaultFound
+| Type:  | Default Option:                               |
+| ------ | --------------------------------------------- |
+| String | '&aFound Vault! Enabled Group-Search option.' |
+
+Console-message that appears, when the plugin Vault was found.
+
+### VaultNotFound
+| Type:  | Default Option:                                                                                |
+| ------ | ---------------------------------------------------------------------------------------------- |
+| String | '&cCouldn''t find Vault. The group-search option only works with Vault installed and enabled!' |
+
+Same like **VaultFound** but for the case, that Vault isn't installed or enabled!
+
+----
+## HelpRequest
+Messages that will be used, when a help-request was send/received.
+
+### Sender
+| Type:  | Default Option:                           |
+| ------ | ----------------------------------------- |
+| String | '&7Help-Request sent to &b%recipient%&7!' |
+
+Message that the sender of a help-request get, when he clicked on a player-head.  
+You may use the placeholder `%recipient%` to show the name of the player, that receives the request.
+
+### Recipient
+| Type:  | Default Option:                 |
+| ------ | ------------------------------- |
+| String | '&b%sender% &7needs your help!' |
+
+Same like **Sender** but for the recipient.  
+You may use the placeholder `%sender%` to show the name of the player, that send the request.
+
+----
+## Errors
+Error-messages that appear, if something isn't right.
+
+### CommandDisabled
+| Type:  | Default Option:                              |
+| ------ | -------------------------------------------- |
+| String | '&cYou are not allowed to use this command.' |
+
+For players that have the permission `helpgui.disablehelp` which disables `/help` for them.
+
+## NotOnline
+
+| Type:  | Default Option:                |
+| ------ | ------------------------------ |
+| String | '&cThis player is not online!' |
+
+For the case, that you click on a playerhead and the player is no longer online.
+
+### DisabledWorld
+| Type:  | Default Option:                           |
+| ------ | ----------------------------------------- |
+| String | '&cYou cannot use HelpGUI in this world.' |
+
+When you use the command in a disabled/blacklisted world.
+
+### NoPlayersFound
+| Type:  | Default Option:           |
+| ------ | ------------------------- |
+| String | '&cNo players found. :,(' |
+
+When the group/player-search or even the normal search won't have any players.
+
+### VaultNotEnabled
+| Type:  | Default Option:                     |
+| ------ | ----------------------------------- |
+| String | '&cVault is not enabled/installed!' |
+
+When you want to use the group-search (`/help group:<group>`) but Vault isn't enabled/installed.
+
+## Config
+Messages for/about the config
+
+### AttemptReload
+| Type:  | Default Option:             |
+| ------ | --------------------------- |
+| String | '&7Reloading config.yml...' |
+
+When HelpGUI starts to reload the config.
+
+### Reloaded
+| Type:  | Default Option:                       |
+| ------ | ------------------------------------- |
+| String | '&aconfig.yml successfully reloaded!' |
+
+When the reload was successful.
