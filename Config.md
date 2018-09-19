@@ -301,6 +301,7 @@ When you want to use the group-search (`/help group:<group>`) but Vault isn't en
 
 The message players get, when they don't have permission for `/helpgui help` and/or `/helpgui reload`
 
+----
 ## Config
 Messages for/about the config
 
