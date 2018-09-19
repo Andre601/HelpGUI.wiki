@@ -209,7 +209,6 @@ The displayname of the book in the inventory.
 
 Displayname of the NextPage-item.
 
-----
 ### PrevPage
 | Type:  | Default Option:     |
 | ------ | ------------------- |
