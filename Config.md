@@ -265,7 +265,7 @@ Error-messages that appear, if something isn't right.
 
 For players that have the permission `helpgui.disablehelp` which disables `/help` for them.
 
-## NotOnline
+### NotOnline
 
 | Type:  | Default Option:                |
 | ------ | ------------------------------ |
