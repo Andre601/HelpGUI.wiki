@@ -6,6 +6,10 @@ The Section `Main` contains all options of HelpGUI.
 If you want to change a certain behaviour of HelpGUI, like eg. change the GUI to only display staff-members, then this is the section, where you most likely can change it!
 ```yaml
 Main:
+  #
+  # Should the banner be visible on startup?
+  #
+  ShowBanner: true
   DisabledPlayers:
     #
     # Choose which player heads are shown in the GUI
@@ -36,6 +40,13 @@ Main:
     - Example_World_the_end
     - Example_World_nether
 ```
+
+## ShowBanner
+| Type:   | Default Option: |
+| ------- | --------------- |
+| boolean | true            |
+
+Lets you enable/disable the banner, that is shown in the console on startup.
 
 ## DisabledPlayers
 Contains the settings for how HelpGUI should list players in the GUI.
@@ -141,21 +152,28 @@ Messages:
     # DisabledWorld:    Shown when a player uses the command in a disabled world
     # NoPlayersFound:   If /help [player] had no results
     # VaultNotEnabled:  If you use /help group:[group] but Vault isn't enabled/installed
+    # NoPermission:     No permission message
     #
     CommandDisabled: '&cYou are not allowed to use this command.'
     NotOnline: '&cThis player is not online!'
     DisabledWorld: '&cYou cannot use HelpGUI in this world.'
     NoPlayersFound: '&cNo players found. :,('
     VaultNotEnabled: '&cVault is not enabled/installed!'
+    NoPermission: '&cYou do not have permission for that!'
   Config:
     #
     # Messages for reloading the config.
     #
     # AttemptReload:  Message on start of reload.
     # Reloaded:       When the plugin successfully reloaded the config.
+    # ReloadNotifyPlayer:  Players with helpgui.notify receive this message.
+    #
+    # Placeholder:
+    #   %player%  ->  Name of the player, that reloaded the plugin.
     #
     AttemptReload: '&7Reloading config.yml...'
     Reloaded: '&aconfig.yml successfully reloaded!'
+    ReloadNotifyPlayer: '&b%player% &7reloaded the config!'
 ```
 
 ## HelpInv
@@ -276,6 +294,13 @@ When the group/player-search or even the normal search won't have any players.
 
 When you want to use the group-search (`/help group:<group>`) but Vault isn't enabled/installed.
 
+### NoPermission
+| Type:  | Default Option:                          |
+| ------ | ---------------------------------------- |
+| String | '&cYou do not have permission for that!' |
+
+The message players get, when they don't have permission for `/helpgui help` and/or `/helpgui reload`
+
 ## Config
 Messages for/about the config
 
@@ -292,3 +317,11 @@ When HelpGUI starts to reload the config.
 | String | '&aconfig.yml successfully reloaded!' |
 
 When the reload was successful.
+
+### ReloadNotifyPlayer
+| Type:  | Default Option:                     |
+| ------ | ----------------------------------- |
+| String | '&b%player% &7reloaded the config!' |
+
+Message that gets send to all players with `helpgui.notify`, when someone reloads the config.yml  
+You can use `%player%` to display the name of the player, that run the command.
