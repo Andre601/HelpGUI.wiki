@@ -48,6 +48,7 @@ Main:
 
 Lets you enable/disable the banner, that is shown in the console on startup.
 
+----
 ## DisabledPlayers
 Contains the settings for how HelpGUI should list players in the GUI.
 
