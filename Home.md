@@ -2,18 +2,19 @@ Welcome to the Official wiki of **[HelpGUI](https://www.spigotmc.org/resources/h
 This wiki will help you on how HelpGUI works and how you can change the configuration to your liking.
 
 ### Config.yml
-* [[Main|Config]]: The main section of the config, containing the settings!
-  * [[Mode|Config#mode]]: The different Modes of the plugin.
-  * [[DisabledPlayers|Config#disabledplayers]]: List of players, that should (not) appear in the GUI.
-  * [[DisabledWorlds|Config#disabledworlds]]: List of worlds, where the command shouldn't work.
-* [[Messages|Config#Messages]]: There are a lot of messages that you can change.
-  * [[HelpInv|Config#HelpInv]]: Messages for the GUI.
-  * [[Startup|Config#Startup]]: Console-messages on startup.
-  * [[HelpRequest|Config#HelpRequest]]: Messages for sending/receiving a help-request.
-  * [[Errors|Config#Errors]]: Errors happen. 🤷‍♂️ 
-  * [[Config|Config#Config]]: Messages about the config.
+* [[Main|Config]]
+  * [[Debug|Config#debug]]
+  * [[ShowBanner|Config#showbanner]]
+  * [[DisabledPlayers|Config#disabledplayers]]
+  * [[DisabledWorlds|Config#disabledworlds]]
+  * [[Inventory|Config#inventory]]
+* [[Messages|Config#Messages]]
+  * [[Startup|Config#Startup]]
+  * [[HelpRequest|Config#HelpRequest]]
+  * [[Errors|Config#Errors]]
+  * [[Config|Config#Config]]
 
 ### Other
-* [[FAQ]]: Please read this page before making a issue.
+* [[FAQ]]
   * [[How can I use Group-Search?|FAQ#how-can-i-use-group-search]]
   * [[Does this plugin work on BungeeCord?|FAQ#does-this-plugin-work-on-bungeecord]]
