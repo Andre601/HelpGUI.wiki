@@ -18,3 +18,4 @@ This wiki will help you on how HelpGUI works and how you can change the configur
 * [[FAQ]]
   * [[How can I use Group-Search?|FAQ#how-can-i-use-group-search]]
   * [[Does this plugin work on BungeeCord?|FAQ#does-this-plugin-work-on-bungeecord]]
+  * [[Why does the changed item show as sign?|FAQ#why-does-the-changed-item-show-as-sign]]
