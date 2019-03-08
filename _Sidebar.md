@@ -1,12 +1,13 @@
-![](https://i.imgur.com/DBefehq.png)
+![](https://i.imgur.com/DBefehqs.png)
 
 ### Config.yml
 * [[Main|Config]]
-  * [[Mode|Config#mode]]
+  * [[Debug|Config#debug]]
+  * [[ShowBanner|Config#showbanner]]
   * [[DisabledPlayers|Config#disabledplayers]]
-  * [[DisabledWorlds|Config#disabledworlds]].
+  * [[DisabledWorlds|Config#disabledworlds]]
+  * [[Inventory|Config#inventory]]
 * [[Messages|Config#Messages]]
-  * [[HelpInv|Config#HelpInv]]
   * [[Startup|Config#Startup]]
   * [[HelpRequest|Config#HelpRequest]]
   * [[Errors|Config#Errors]]
