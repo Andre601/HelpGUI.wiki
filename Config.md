@@ -4,6 +4,10 @@ This page explains the different options in more Detail.
 # Settings
 The Section `Settings` contains all options of HelpGUI.  
 If you want to change a certain behaviour of HelpGUI, like eg. change the GUI to only display staff-members, then this is the section, where you most likely can change it!
+
+<details>
+  <summary><b>Default Settings (Click to open)</b></summary>
+
 ```yaml
 Settings:
   #
@@ -34,7 +38,7 @@ Settings:
     Players:
     - 'player1'
     - 'player2'
-    - 'uuid:12345678-abcd-9876-zyxw-1234567890ab'
+    - 'player3'
   DisabledWorlds:
     #
     # Choose which worlds the /help command works in.
@@ -103,6 +107,8 @@ Settings:
         - '&7Location: &b%player_world%, %player_x%, %player_y%, %player_z%'
         - ''
 ```
+</details>
+
 ### Debug
 > **Type**: Boolean
 
@@ -181,6 +187,10 @@ This one always uses the player head.
 # Messages
 HelpGUI has a lot of messages, that can be changed.  
 Those messages can be found in the section `Messages`.
+
+<details>
+  <summary><b>Default messages (Click to open)</b></summary>
+
 ```yaml
 Messages:
   Startup:
@@ -247,6 +257,7 @@ Messages:
     Reloaded: '&aconfig.yml successfully reloaded!'
     ReloadNotifyPlayer: '&b%player% &7reloaded the config!'
 ```
+</details>
 
 ----
 ## Startup
