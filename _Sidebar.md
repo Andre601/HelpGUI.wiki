@@ -1,7 +1,7 @@
 ![](https://i.imgur.com/DBefehqs.png)
 
-### Config.yml
-* [[Main|Config]]
+### [[Config.yml|Config]]
+* [[Settings|Config#settings]]
   * [[Debug|Config#debug]]
   * [[ShowBanner|Config#showbanner]]
   * [[DisabledPlayers|Config#disabledplayers]]
