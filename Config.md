@@ -335,6 +335,12 @@ The message players get, when they don't have permission for `/helpgui help` and
 ### NoGroup
 When the player uses the group search, but doesn't provide a group (`/help group:`)
 
+### NoUUID
+When the player uses the UUID-search, but doesn't provide a UUID (`/help uuid:`)
+
+### UnknownError
+Send when a error happens, while the playet tries to send a help request.
+
 ----
 ## Config
 Messages for/about the config
