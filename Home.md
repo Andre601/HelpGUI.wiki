@@ -1,8 +1,8 @@
 Welcome to the Official wiki of **[HelpGUI](https://www.spigotmc.org/resources/helpgui.33245/)**!  
 This wiki will help you on how HelpGUI works and how you can change the configuration to your liking.
 
-### Config.yml
-* [[Main|Config]]
+### [[Config.yml|Config]]
+* [[Settings|Config#settings]]
   * [[Debug|Config#debug]]
   * [[ShowBanner|Config#showbanner]]
   * [[DisabledPlayers|Config#disabledplayers]]
