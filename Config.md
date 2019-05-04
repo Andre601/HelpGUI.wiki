@@ -13,9 +13,11 @@ Settings:
   #
   # Debug:      Enable/Disable debug mode. This will print stacktraces and other information prefixed with "[DEBUG]"
   # ShowBanner: Should the banner be shown in console, when the plugin gets enabled?
+  # BStats:     Should statistics be send to BStats?
   #
   Debug: false
   ShowBanner: true
+  BStats: true
   DisabledPlayers:
     #
     # Choose which player heads are shown in the GUI.
@@ -54,7 +56,7 @@ Settings:
     - 'Example_World_the_end'
     - 'Example_World_nether'
   #
-  #
+  # Settings for the inventory and its items.
   #
   Inventory:
     #
@@ -106,6 +108,31 @@ Settings:
         - '&7Rank: &b%vault_rank%'
         - '&7Location: &b%player_world%, %player_x%, %player_y%, %player_z%'
         - ''
+  #
+  # Settings for help requests.
+  #
+  HelpRequest:
+    #
+    # The messages for recipient and sender.
+    #
+    Message:
+      #
+      # Sender:    The message that is send to the sender of a help request.
+      # Recipient: The message that the recipient of a help request recieves.
+      #
+      # Placeholders:
+      #   %sender%     -> Name of the sender of the help request (Only available for Recipient).
+      #   %recipient%  -> Name of the recipient of the help request (Only available for Sender).
+      #
+      #   Placeholders from PlaceholderAPI are supported in both messages.
+      #   Those will use values from either the sender or the recipient, depending on where you use them.
+      #
+      #   Examples:
+      #     Sender:    %player_name% -> Name of the sender of the help request.
+      #     Recipient: %player_name% -> Name of the recipient of the help request.
+      #
+      Sender: '&7Help request was sent to &b%recipient%&7!'
+      Recipient: '&b%sender% &7needs your help!'
 ```
 </details>
 
@@ -118,6 +145,11 @@ Enables/Disables debug-mode which will print Stacktraces (in case of an error) a
 > **Type**: Boolean
 
 Lets you enable/disable the banner, that is shown in the console on startup.
+
+### BStats
+> **Type**: Boolean
+
+Allows you to enable/disable sending statistics to https://bstats.org (I know there's a global config option for that but I thought it would be a nice thing to do)
 
 ----
 ## DisabledPlayers
@@ -184,6 +216,33 @@ You can change any item with exception of the `Player` item.
 This one always uses the player head.
 
 ----
+## HelpRequest
+Allows configuration of the help-requests.
+
+### Messages
+Contains the messages for either the recipient or the sender of a help-request.
+
+Depending on which message can you use different placeholders from HelpGUI, but also have different outputs of PlaceholderAPI placeholders.
+
+#### Examples
+
+**Sender**:  
+```
+Player ExamplePlayer sends a help request to Andre_601
+
+%recipient%   -> Andre_601     (HelpGUI)
+%player_name% -> ExamplePlayer (PlaceholderAPI)
+```
+
+**Recipient**: 
+```
+Player Andre_601 receives a help request from ExamplePlayer
+
+%sender%      -> ExamplePlayer (HelpGUI)
+%player_name% -> Andre_601     (PlaceholderAPI)
+```
+
+----
 # Messages
 HelpGUI has a lot of messages, that can be changed.  
 Those messages can be found in the section `Messages`.
@@ -207,34 +266,17 @@ Messages:
     VaultNotFound: 'Vault wasn''t found! Group-search disabled.'
     PlaceholderAPIFound: 'Hooked into PlaceholderAPI.'
     PlaceholderAPINotFound: 'Couldn''t find PlaceholderAPI.'
-  HelpRequest:
-    #
-    # Messages for help send/recieved
-    #
-    # Sender:     Message sent to the sender of the request
-    # Recipient:  Message sent to the recipient of the request
-    #
-    # Placeholders:
-    #   %sender%     ->  Name of the sender. (Only in Recipient available!)
-    #   %recipient%  ->  Name of the recipient. (Only in Sender available!)
-    #
-    #   You can use placeholders from PlaceholderAPI.
-    #   The placeholders will contain values from either the sender, or recipient, depending on which message it is.
-    #   Example: %player_name% turns into the name of the Sender in "Sender".
-    #
-    Sender: '&7Help-Request sent to &b%recipient%&7!'
-    Recipient: '&b%sender% &7needs your help!'
   Errors:
     #
     # Messages for different errors/issues.
     #
     # CommandDisabled:  If the player has the permission helpgui.disablehelp
-    # NotOnline:        If the targeted player is offline
-    # DisabledWorld:    Shown when a player uses the command in a disabled world
-    # NoPlayersFound:   If /help [player] had no results
-    # VaultNotEnabled:  If you use /help group:[group] but Vault isn't enabled/installed
-    # NoPermission:     No permission message
-    # NoGroup:          When the player only types "/help group:" without providing a groupname.
+    # NotOnline:        If the targeted player is offline.
+    # DisabledWorld:    Shown when a player uses the command in a disabled world.
+    # NoPlayersFound:   If /help [player] had no results.
+    # VaultNotEnabled:  If you use /help group:[group] but Vault isn't enabled/installed.
+    # NoPermission:     No permission message.
+    # NoGroup:          When the player only types "/help group:" without providing a group name.
     # NoUUID:           When the player only types "/help uuid:" without providing a UUID.
     # UnknownError:     Send when a error happens.
     #
@@ -279,36 +321,6 @@ Message for when PlaceholderAPI was found.
 
 ### PlaceholderAPINotFound
 Same like [PlaceholderAPIFound](#placeholderapifound) but for the case, that the plugin isn't found or enabled.
-
-----
-## HelpRequest
-Messages that will be used, when a help-request was send/received.
-
-### Sender
-Message that the sender of a help request get, when the request was send successfully.  
-You may use the placeholder `%recipient%` to show the name of the player, that receives the request.  
-PlaceholderAPI placeholders are also supported and use the info of the sender.
-
-**Example**:  
-```
-Player ExamplePlayer sends a help request to Andre_601
-
-%recipient%   -> Andre_601
-%player_name% -> ExamplePlayer
-```
-
-### Recipient
-Message that the receipient of a help request receives.  
-You may use `%sender%` to display the name of the sender.  
-PlaceholderAPI placeholders are supported and use values from the recipient.
-
-**Example**:  
-```
-Player Andre_601 receives a help request from ExamplePlayer
-
-%sender%      -> ExamplePlayer
-%player_name% -> Andre_601
-```
 
 ----
 ## Errors
