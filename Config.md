@@ -198,7 +198,7 @@ This list contains all worlds, in which players should or should not be able to 
 The title that is shown in the inventory.  
 The title can't be longer than 32 characters (including colour codes).
 
-### Inventory/Items/[Info|NextPage|PrevPage|Filler|Player]/Item
+### Inventory/Items/[Info|NextPage|PrevPage|Filler]/Item
 > **Type**: String
 
 The item that should be displayed.  
