@@ -11,13 +11,13 @@ If you want to change a certain behaviour of HelpGUI, like eg. change the GUI to
 ```yaml
 Settings:
   #
-  # Debug:      Enable/Disable debug mode. This will print stacktraces and other information prefixed with "[DEBUG]"
-  # ShowBanner: Should the banner be shown in console, when the plugin gets enabled?
-  # BStats:     Should statistics be send to BStats?
+  # Debug:        Enable/Disable debug mode. This will print stacktraces and other information prefixed with "[DEBUG]"
+  # ShowBanner:   Should the banner be shown in console, when the plugin gets enabled?
+  # CheckUpdates: Should HelpGUI check for updates on startup? You can still manually check with /helpgui about
   #
   Debug: false
   ShowBanner: true
-  BStats: true
+  CheckUpdates: true
   DisabledPlayers:
     #
     # Choose which player heads are shown in the GUI.
@@ -141,21 +141,21 @@ Settings:
 
 Enables/Disables debug-mode which will print Stacktraces (in case of an error) and various debug messages in console.
 
+----
 ### ShowBanner
 > **Type**: Boolean
 
 Lets you enable/disable the banner, that is shown in the console on startup.
 
-### BStats
+----
+### CheckUpdates
 > **Type**: Boolean
 
-Allows you to enable/disable sending statistics to https://bstats.org (I know there's a global config option for that but I thought it would be a nice thing to do)
+Enables/Disables HelpGUI to check for an update on start-up.  
+You can manually check for an update with `/helpgui about` (Requires the permission `helpgui.check`)
 
 ----
-## DisabledPlayers
-Contains the settings for how HelpGUI should list players in the GUI.
-
-### Mode
+### DisabledPlayers/Mode
 > **Type**: String
 
 The option `Mode` defines, how HelpGUI should display all players in the GUI.  
@@ -166,8 +166,7 @@ There are currently three modes available:
 
 HelpGUI will use blacklist, if an invalid mode is chosen.
 
-
-### Players
+### DisabledPlayers/Players
 > **Type**: String list
 
 This list is for players, that should or should not be visible in the GUI.  
@@ -177,10 +176,7 @@ You can use both player name and UUID.
 If you want to use UUID, you have to prefix it with `uuid:`
 
 ----
-## DisabledWorlds
-Settings for how HelpGUI should handle the listed worlds.
-
-### Mode
+### DisabledWorlds/Mode
 > **Type**: String
 
 Option to set on how HelpGUI should handle the listed worlds.
@@ -190,57 +186,52 @@ Option to set on how HelpGUI should handle the listed worlds.
 HelpGUI will use `blacklist` if an invalid mode was set.
 
 
-### Worlds
+### DisabledWorlds/Worlds
 > **Type**: String list
 
 This list contains all worlds, in which players should or should not be able to use `/help`.
 
 ----
-## Inventory
-This section allows you to change the look of the Inventory.
-
-### Title
+### Inventory/Title
 > **Type**: String
 
 The title that is shown in the inventory.  
 The title can't be longer than 32 characters (including colour codes).
 
-### Items
-This section contains the different Items that are shown in the inventory.  
-Each option contains the same options:
-- **Item** The item that is displayed. It uses 1.13 item names of Spigot.
-- **Name** The display name of the item. Placeholders from PlaceholderAPI and colour codes are supported.
-- **Lore** The lore of the item. Placeholders from PlaceholderAPI and colour codes are supported.
+### Inventory/Items/[Info|NextPage|PrevPage|Filler|Player]/Item
+> **Type**: String
 
-You can change any item with exception of the `Player` item.  
-This one always uses the player head.
+The item that should be displayed.  
+HelpGUI uses the new 1.13+ Item names. IDs aren't supported.
+
+**Note**: You can't change the `Player` item. It is always a player head.
+
+### Inventory/Items/[Info|NextPage|PrevPage|Filler|Player]/Name
+> **Type**: String
+
+The displayed name.  
+Colour codes and placeholders from PlaceholderAPI are supported. The placeholders in the `Player` item will use the values of the displayed player.
+
+### Inventory/Items/[Info|NextPage|PrevPage|Filler|Player]/Lore
+> **Type**: Stringlist
+
+The lore of the item.  
+Colour codes and placeholders from PlaceholderAPI are supported. The placeholders in the `Player` item will use the values of the displayed player.
 
 ----
-## HelpRequest
-Allows configuration of the help-requests.
+### HelpRequest/Message/Sender
+> **Type**: String
 
-### Messages
-Contains the messages for either the recipient or the sender of a help-request.
+The message for the sender of a help-request.  
+You can use `%recipient%` to show the name of the recipient of the help-request.  
+Placeholders from PlaceholderAPI are also supported and show values from the Sender.
 
-Depending on which message can you use different placeholders from HelpGUI, but also have different outputs of PlaceholderAPI placeholders.
+### HelpRequest/Message/Recipient
+> **Type**: String
 
-#### Examples
-
-**Sender**:  
-```
-Player ExamplePlayer sends a help request to Andre_601
-
-%recipient%   -> Andre_601     (HelpGUI)
-%player_name% -> ExamplePlayer (PlaceholderAPI)
-```
-
-**Recipient**: 
-```
-Player Andre_601 receives a help request from ExamplePlayer
-
-%sender%      -> ExamplePlayer (HelpGUI)
-%player_name% -> Andre_601     (PlaceholderAPI)
-```
+The message for the recipient of a help-request.  
+You can use `%sender%` to display the name of the sender of the help-request.  
+Placeholders from PlaceholderAPI are also supported and show values from the recipient.
 
 ----
 # Messages
@@ -298,71 +289,120 @@ Messages:
     # ReloadNotifyPlayer:  Players with helpgui.notify receive this message.
     #
     # Placeholder:
-    #   %player%  ->  Name of the player, that reloaded the plugin. (Only for ReloadNotifyPlayer)
+    #   %player% -> Name of the player, that reloaded the plugin. (Only for ReloadNotifyPlayer)
     #
     AttemptReload: '&7Reloading config.yml...'
     Reloaded: '&aconfig.yml successfully reloaded!'
     ReloadNotifyPlayer: '&b%player% &7reloaded the config!'
+  UpdateCheck:
+    #
+    # Messages related to the Update-check of HelpGUI
+    # HelpGUI checks for a new version on Server startup and when running /helpgui about
+    #
+    # Info:       Info shown when running /helpgui about
+    # Check:      Shown when HelpGUI checks for a new version.
+    # NewVersion: When there is a new version available.
+    # UpToDate:   When HelpGUI is up to date.
+    # DevVersion: In case when you're running a newer version than available.
+    #
+    # Placeholders:
+    #   %new%     -> The new version available (Only in NewVersion)
+    #   %version% -> The current version of HelpGUI (Only in Info)
+    #
+    Info: '&7This server runs &aHelp&2GUI &7v%version% by Andre_601!'
+    Check: '&7Checking for updates. Please wait...'
+    NewVersion: '&6There is a new version of HelpGUI! The new version is &e%new%&6!'
+    UpToDate: '&aHelpGUI is up to date!'
+    DevVersion: '&7This version of HelpGUI is newer than the one on Spigot. Is it a dev-version?'
+    Errors:
+      #
+      # Different kinds of error messages for the Update check.
+      #
+      # NoConnection: When HelpGUI isn't able to connect to the Spiget-API.
+      # Unauthorized: When Spiget returns a 401 (Unauthorized) error.
+      # InvalidJSON:  When the received JSON from Spiget is invalid/malformed.
+      #
+      NoConnection: '&cCouldn''t connect to the Spiget-API!'
+      Unauthorized: '&cThe Spiget-API returned a 401 error!'
+      InvalidJSON: '&cThe received JSON was invalid or malformed.'
 ```
 </details>
 
 ----
-## Startup
-`Startup` contains messages that appear on startup of the plugin.
-
-### VaultFound
+### Startup/VaultFound
 Console-message that appears, when the plugin Vault was found.
 
-### VaultNotFound
+### Startup/VaultNotFound
 Same like [VaultFound](#vaultfound) but for the case, that Vault isn't installed or enabled!
 
-### PlaceholderAPIFound
+### Startup/PlaceholderAPIFound
 Message for when PlaceholderAPI was found.
 
-### PlaceholderAPINotFound
+### Startup/PlaceholderAPINotFound
 Same like [PlaceholderAPIFound](#placeholderapifound) but for the case, that the plugin isn't found or enabled.
 
 ----
-## Errors
-Error-messages that appear, if something isn't right.
-
-### CommandDisabled
+### Errors/CommandDisabled
 For players that have the permission `helpgui.disablehelp` which disables `/help` for them.
 
-### NotOnline
-For the case, that you click on a playerhead and the player is no longer online.
+### Errors/NotOnline
+For the case, that you click on a player head and the player is no longer online.
 
-### DisabledWorld
+### Errors/DisabledWorld
 When you use the command in a disabled/blacklisted world.
 
-### NoPlayersFound
+### Errors/NoPlayersFound
 When the group/player-search or even the normal search won't have any players.
 
-### VaultNotEnabled
+### Errors/VaultNotEnabled
 When you want to use the group-search (`/help group:<group>`) but Vault isn't enabled/installed.
 
-### NoPermission
+### Errors/NoPermission
 The message players get, when they don't have permission for `/helpgui help` and/or `/helpgui reload`
 
-### NoGroup
-When the player uses the group search, but doesn't provide a group (`/help group:`)
+### Errors/NoGroup
+When the player uses the group search but doesn't provide a group (`/help group:`)
 
-### NoUUID
-When the player uses the UUID-search, but doesn't provide a UUID (`/help uuid:`)
+### Errors/NoUUID
+When the player uses the UUID-search but doesn't provide a UUID (`/help uuid:`)
 
-### UnknownError
-Send when a error happens, while the playet tries to send a help request.
+### Errors/UnknownError
+Send when an error happens, while the player tries to send a help request.
 
 ----
-## Config
-Messages for/about the config
-
-### AttemptReload
+### Config/AttemptReload
 When HelpGUI starts to reload the config.
 
-### Reloaded
+### Config/Reloaded
 When the reload was successful.
 
-### ReloadNotifyPlayer
-Message that gets send to all players with `helpgui.notify`, when someone reloads the config.yml  
-You can use `%player%` to display the name of the player, that run the command.
+### Config/ReloadNotifyPlayer
+The message that gets sent to all players with `helpgui.notify` when someone reloads the config.yml  
+You can use `%player%` to display the name of the player, that runs the command.
+
+----
+### UpdateCheck/Info
+Info that is shown when running `/helpgui about`  
+You can use `%version%` to display HelpGUI's current version.
+
+### UpdateCheck/Check
+Shown when HelpGUI attempts to check for an update on Spigot.
+
+### UpdateCheck/NewVersion
+When a new version is available.  
+You can use `%new%` to display the new version, that is available.
+
+### UpdateCheck/UpToDate
+When HelpGUI is up to date.
+
+### UpdateCheck/DevVersion
+When you're running a version that is higher (newer) than the latest available version on Spigot.
+
+### UpdateCheck/Errors/NoConnection
+When the Spiget-API isn't available.
+
+### UpdateCheck/Errors/Unauthorized
+When the Spiget-API returns the response-code 401 (Unauthorized)
+
+### UpdateCheck/Errors/InvalidJSON
+When the received JSON is invalid or malformed.
