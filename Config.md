@@ -155,6 +155,8 @@ Enables/Disables HelpGUI to check for an update on start-up.
 You can manually check for an update with `/helpgui about` (Requires the permission `helpgui.check`)
 
 ----
+## DisabledPlayers
+
 ### DisabledPlayers/Mode
 > **Type**: String
 
@@ -176,6 +178,8 @@ You can use both player name and UUID.
 If you want to use UUID, you have to prefix it with `uuid:`
 
 ----
+## DisabledWorlds
+
 ### DisabledWorlds/Mode
 > **Type**: String
 
@@ -192,6 +196,8 @@ HelpGUI will use `blacklist` if an invalid mode was set.
 This list contains all worlds, in which players should or should not be able to use `/help`.
 
 ----
+## Inventory
+
 ### Inventory/Title
 > **Type**: String
 
@@ -219,6 +225,8 @@ The lore of the item.
 Colour codes and placeholders from PlaceholderAPI are supported. The placeholders in the `Player` item will use the values of the displayed player.
 
 ----
+## HelpRequest
+
 ### HelpRequest/Message/Sender
 > **Type**: String
 
@@ -329,6 +337,8 @@ Messages:
 </details>
 
 ----
+## Startup
+
 ### Startup/VaultFound
 Console-message that appears, when the plugin Vault was found.
 
@@ -342,6 +352,8 @@ Message for when PlaceholderAPI was found.
 Same like [PlaceholderAPIFound](#placeholderapifound) but for the case, that the plugin isn't found or enabled.
 
 ----
+## Errors
+
 ### Errors/CommandDisabled
 For players that have the permission `helpgui.disablehelp` which disables `/help` for them.
 
@@ -370,6 +382,8 @@ When the player uses the UUID-search but doesn't provide a UUID (`/help uuid:`)
 Send when an error happens, while the player tries to send a help request.
 
 ----
+## Config
+
 ### Config/AttemptReload
 When HelpGUI starts to reload the config.
 
@@ -381,6 +395,8 @@ The message that gets sent to all players with `helpgui.notify` when someone rel
 You can use `%player%` to display the name of the player, that runs the command.
 
 ----
+## UpdateCheck
+
 ### UpdateCheck/Info
 Info that is shown when running `/helpgui about`  
 You can use `%version%` to display HelpGUI's current version.
