@@ -4,7 +4,7 @@
 * [[Settings|Config#settings]]
   * [[Debug|Config#debug]]
   * [[ShowBanner|Config#showbanner]]
-  * [[BStats|Config#bstats]]
+  * [[CheckUpdates|Config#checkupdates]]
   * [[DisabledPlayers|Config#disabledplayers]]
   * [[DisabledWorlds|Config#disabledworlds]]
   * [[Inventory|Config#inventory]]
@@ -13,6 +13,7 @@
   * [[Startup|Config#startup]]
   * [[Errors|Config#errors]]
   * [[Config|Config#config]]
+  * [[UpdateCheck|Config#updatecheck]]
 
 ### Other
 * [[FAQ]]
